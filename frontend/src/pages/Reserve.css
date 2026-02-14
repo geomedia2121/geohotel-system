@@ -1,0 +1,475 @@
+.reservePage{
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 10%, rgba(0,255,255,0.12), transparent 40%),
+              radial-gradient(circle at 80% 20%, rgba(255,0,200,0.12), transparent 40%),
+              #070b15;
+  color: #fff;
+  padding-top: 68px; /* space for sticky bar */
+}
+
+/* Sticky bar */
+.stickyBar{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: rgba(10, 14, 30, 0.72);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+.stickyTitle{ font-weight: 900; letter-spacing: 0.4px; }
+.stickySub{ opacity: 0.85; font-size: 13px; display:flex; gap:10px; align-items:center; }
+.chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.95), rgba(255,170,0,0.95));
+  color: #121212;
+  font-weight: 800;
+}
+.chipSoft{
+  background: rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.stickyBtn{
+  text-decoration: none;
+  font-weight: 800;
+  padding: 10px 14px;
+  border-radius: 12px;
+  color: #0b0b10;
+  background: linear-gradient(90deg, #ff2bd6, #00e5ff);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+.stickyBtn:hover{ filter: brightness(1.05); }
+
+/* HERO */
+.hero{
+  min-height: 78vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 16px;
+  background-image:
+    linear-gradient(180deg, rgba(7,11,21,0.45), rgba(7,11,21,0.92)),
+    url("/images/hero-hotel.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.heroOverlay{
+  width: min(1040px, 100%);
+  text-align: center;
+  padding: 34px 18px;
+  border-radius: 22px;
+  background: rgba(10, 14, 30, 0.55);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 25px 80px rgba(0,0,0,0.55);
+  backdrop-filter: blur(12px);
+}
+
+.heroBadge{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.10);
+  border: 1px solid rgba(255,255,255,0.12);
+  font-weight: 800;
+  font-size: 13px;
+  opacity: 0.95;
+}
+
+.heroOverlay h1{
+  font-size: clamp(34px, 5vw, 58px);
+  margin: 8px 0;
+  letter-spacing: -0.6px;
+  font-weight: 950;
+}
+
+.heroOverlay p{
+  margin: 10px 0 18px;
+  opacity: 0.88;
+  font-size: 16px;
+}
+
+.heroCtas{
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.ctaBtn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-weight: 900;
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: #0b0b10;
+  background: linear-gradient(90deg, #ff2bd6, #00e5ff);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+}
+.ctaBtn.ghost{
+  color: rgba(255,255,255,0.92);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: none;
+}
+.ctaBtn:hover{ filter: brightness(1.05); }
+
+.trustRow{
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.trustCard{
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  font-weight: 700;
+  opacity: 0.95;
+}
+@media (max-width: 760px){
+  .trustRow{ grid-template-columns: 1fr; }
+}
+
+/* Sections */
+.sectionHead{
+  width: min(1040px, 100%);
+  margin: 0 auto 16px;
+  padding: 0 16px;
+}
+.sectionHead h2{ margin: 0; font-size: 28px; font-weight: 950; }
+.sectionHead p{ margin: 6px 0 0; opacity: 0.75; }
+
+/* ROOMS */
+.rooms{
+  padding: 54px 0 16px;
+}
+
+.roomGrid{
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 0 16px 26px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (max-width: 980px){
+  .roomGrid{ grid-template-columns: 1fr; }
+}
+
+.roomCard{
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform .15s ease, border-color .15s ease, background .15s ease;
+}
+.roomCard:hover{ transform: translateY(-3px); border-color: rgba(255,255,255,0.18); }
+.roomCard.active{
+  border-color: rgba(255,215,0,0.85);
+  box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+}
+
+.roomImgWrap{ position: relative; }
+.roomImgWrap img{
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  display: block;
+}
+.roomTag{
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  font-weight: 900;
+  font-size: 12px;
+  color: #111;
+  background: linear-gradient(135deg, #ffd700, #ff9f00);
+}
+
+.roomInfo{ padding: 14px 14px 16px; }
+.roomTop{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.roomInfo h3{ margin: 0; font-size: 20px; font-weight: 950; }
+.stars{ opacity: .9; font-weight: 800; }
+.roomInfo p{ margin: 10px 0 12px; opacity: .78; }
+
+.perkRow{ display:flex; gap: 8px; flex-wrap: wrap; }
+.perk{
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+  opacity: 0.92;
+}
+.perkMore{
+  background: rgba(255,215,0,0.12);
+  border-color: rgba(255,215,0,0.22);
+}
+
+.roomBtnRow{ margin-top: 12px; display:flex; justify-content:flex-end; }
+.selectBtn{
+  font-weight: 900;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,0.95);
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+/* Highlights */
+.highlights{
+  padding: 18px 0 40px;
+}
+.hiGrid{
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 980px){
+  .hiGrid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px){
+  .hiGrid{ grid-template-columns: 1fr; }
+}
+.hiCard{
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.hiIcon{ font-size: 24px; }
+.hiTitle{ margin-top: 10px; font-weight: 950; }
+.hiSub{ margin-top: 6px; opacity: .75; font-size: 13px; }
+
+/* Booking */
+.booking{
+  padding: 36px 0 40px;
+}
+.bookingWrap{
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 980px){
+  .bookingWrap{ grid-template-columns: 1fr; }
+}
+
+.bookingLeft{
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.bookingLeft h2{ margin: 0 0 6px; font-weight: 950; }
+.bookingHint{ margin: 0 0 12px; opacity: 0.8; }
+
+.pricePanel{
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255,215,0,0.18), rgba(0,229,255,0.10));
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.priceTitle{ font-weight: 900; opacity: 0.9; }
+.priceValue{
+  margin-top: 6px;
+  font-size: 34px;
+  font-weight: 950;
+}
+.priceValue.soft{ opacity: .7; font-size: 18px; }
+.priceMeta{ font-size: 14px; opacity: .75; font-weight: 800; margin-left: 6px; }
+.priceNote{ margin-top: 8px; font-size: 12px; opacity: .7; }
+
+.msg{
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.06);
+}
+.msgOk{ border-color: rgba(0,255,160,0.25); }
+.msgErr{ border-color: rgba(255,80,80,0.25); }
+
+.bookingRight{
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+
+.form{
+  display: grid;
+  gap: 12px;
+}
+.form input, .form select{
+  width: 100%;
+  padding: 14px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(0,0,0,0.25);
+  color: rgba(255,255,255,0.95);
+  outline: none;
+}
+.form input::placeholder{ color: rgba(255,255,255,0.55); }
+.form select{ cursor: pointer; }
+
+.two{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 520px){
+  .two{ grid-template-columns: 1fr; }
+}
+
+.form button{
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  font-weight: 950;
+  color: #0b0b10;
+  background: linear-gradient(90deg, #ff2bd6, #00e5ff);
+  box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+}
+.form button:disabled{
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.miniTrust{
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.75;
+  text-align: center;
+}
+
+/* FAQ */
+.faq{
+  padding: 26px 0 44px;
+}
+.faqGrid{
+  width: min(1040px, 100%);
+  margin: 0 auto;
+  padding: 0 16px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 780px){
+  .faqGrid{ grid-template-columns: 1fr; }
+}
+.faqItem{
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.10);
+}
+.q{ font-weight: 950; }
+.a{ margin-top: 6px; opacity: .75; }
+
+/* Footer */
+.footer{
+  padding: 18px 16px 30px;
+  text-align: center;
+  opacity: 0.7;
+}
+
+.roomCard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+/* 🔥 DARK GRADIENT OVERLAY */
+.roomCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.45),
+    rgba(0,0,0,0.15)
+  );
+  z-index: 1;
+}
+
+/* Image stays behind overlay */
+.roomCard img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+.roomInfo {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  z-index: 2; /* 👈 above overlay */
+  color: #ffffff;
+  width: 100%;
+}
+
+.roomInfo h3 {
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.8);
+}
+
+.roomInfo p {
+  font-size: 15px;
+  line-height: 1.5;
+  color: #f1f1f1;
+  text-shadow: 0 1px 4px rgba(0,0,0,0.7);
+}
+
+.roomCard:hover::after {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.95),
+    rgba(0,0,0,0.6),
+    rgba(0,0,0,0.2)
+  );
+}
